@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TO DO List</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    .container {
+      width: 100%;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #153677, #4e085f);
+      padding: 0.6rem;
+    }
+
+    .todo-app {
+      width: 100%;
+      max-width: 33rem;
+      background: #fff;
+      margin: 6rem auto 1.25rem;
+      padding: 2.5rem 1.8rem 4.3rem;
+      border-radius: 0.6rem;
+
+      h2 {
+        color: #002765;
+        display: flex;
+        align-items: center;
+        margin-bottom: 1.25rem;
+
+        img {
+          width: 1.8rem;
+          margin-left: 0.6rem;
+        }
+      }
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #edeef0;
+      border-radius: 1.8rem;
+      padding-left: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    input {
+      flex: 1;
+      border: 0;
+      outline: 0;
+      padding: 0.6rem;
+      background: transparent;
+    }
+
+    button {
+      border: 0;
+      outline: 0;
+      padding: 1rem 3rem;
+      background: #ff5945;
+      color: #fff;
+      font-size: 1rem;
+      border-radius: 1.8rem;
+      cursor: pointer;
+    }
+
+    ul li {
+      list-style: none;
+      font-size: 1rem;
+      padding: 0.75rem 0.5rem 0.75rem 3rem;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+    }
+
+    ul li::before {
+      content: "";
+      width: 1rem;
+      height: 1rem;
+      display: flex;
+      border-radius: 50%;
+      background: url(img/unchecked.png);
+      background-size: cover;
+      background-position: center;
+      position: absolute;
+      top: 0.75rem;
+      left: 0.5rem;
+    }
+
+    ul li.checked {
+      color: #555;
+      text-decoration: line-through;
+    }
+
+    ul li.checked::before {
+      background: url(img/checked.png);
+      background-size: cover;
+    }
+
+    ul li span {
+      position: absolute;
+      right: 0;
+      top: 0.3rem;
+      width: 1.8rem;
+      height: 2.5rem;
+      font-size: 1.3rem;
+      color: #555;
+      line-height: 2.5rem;
+      text-align: center;
+    }
+
+    ul li span:hover {
+      background: #edeef0;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="todo-app">
+      <h2>To-Do List <img src="img/icon.png"></h2>
+      <div class="row">
+        <input type="text" id="input-box" placeholder="Add your text">
+        <button onclick="addTask()">Add</button>
+      </div>
+      <ul id="list-container">
+      </ul>
+    </div>
+  </div>
+  <script>
+    const inputBox = document.getElementById("input-box");
+    const listContainer = document.getElementById("list-container");
+
+    function addTask() {
+      if (inputBox.value === '') {
+        alert("Your must write something");
+      } else {
+        let li = document.createElement("li");
+        li.innerHTML = inputBox.value;
+        listContainer.appendChild(li);
+        let span = document.createElement("span");
+        span.innerHTML = "\u00d7";
+        li.appendChild(span);
+      }
+      inputBox.value = "";
+      saveData()
+    }
+
+    listContainer.addEventListener("click", function (e) {
+      if (e.target.tagName === "LI") {
+        e.target.classList.toggle("checked");
+        saveData()
+      } else if (e.target.tagName === "SPAN") {
+        e.target.parentElement.remove();
+        saveData()
+      }
+    }, false);
+
+    function saveData() {
+      localStorage.setItem("data", listContainer.innerHTML);
+    }
+    function showTask() {
+      listContainer.innerHTML = localStorage.getItem("data");
+    }
+    showTask()
+  </script>
+</body>
+
+</html>
